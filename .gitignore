@@ -8,3 +8,9 @@ node_modules/
 
 # Environment variables
 .env
+
+# Telegram bot (bot/.env is already covered by .env above)
+bot/node_modules/
+bot/logs/
+bot/reports/
+bot/state/

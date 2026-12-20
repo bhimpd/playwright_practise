@@ -1,0 +1,19 @@
+{
+  "name": "playwright-telegram-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Telegram bridge to run Playwright tests and Claude Code (headless) on this repository from a phone",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "grammy": "^1.48.0"
+  }
+}
