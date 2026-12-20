@@ -24,6 +24,12 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
+
+    /* Take a screenshot when a test fails */
+    screenshot: 'only-on-failure',
+
+    /* Record video of every test, but keep it only when the test fails */
+    video: 'retain-on-failure',
   },
 
   /* Configure projects for major browsers */
