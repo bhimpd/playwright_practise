@@ -22,7 +22,7 @@ export class HomePage{
       }
 
     async assertSideMenusItems(){
-        const expectedTexts = ['All Items', 'About', 'Logout', 'Reset App State'];
+        const expectedTexts = ['All Items', 'Dynamic Catalog', 'About', 'Logout', 'Reset App State'];
         const sideMenuCount = await this.sidemenuItemsSelector.count();
         expect(sideMenuCount).toBe(expectedTexts.length);
 
