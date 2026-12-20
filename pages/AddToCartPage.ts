@@ -1,4 +1,5 @@
 import { Page, Locator, expect} from '@playwright/test';
+import { env } from '../utils/env';
 
 export class AddToCartPage {
     readonly page:Page;
@@ -181,9 +182,9 @@ export class AddToCartPage {
     }
 
     async enterUserDetails(){
-        await this.enterFirstName("victor");
-        await this.enterLastName("memo");
-        await this.enterPostalCode("1234");
+        await this.enterFirstName(env.checkoutFirstName);
+        await this.enterLastName(env.checkoutLastName);
+        await this.enterPostalCode(env.checkoutPostalCode);
     }
 
     async clickContinue(){

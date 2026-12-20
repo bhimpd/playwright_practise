@@ -1,10 +1,11 @@
 import {test,expect} from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
+import { env } from '../utils/env';
 
 test("Test login functionality failure", async({page})=>{
     const login = new LoginPage(page);
 
-    await login.goto('https://www.saucedemo.com/');
+    await login.goto('/');
     login.logoAssert();
 
     const title = await page.title();
@@ -21,7 +22,7 @@ test("Test login functionality failure", async({page})=>{
 test("Cross Origin Test", async({page})=>{
     const login = new LoginPage(page);
 
-    await login.goto('https://www.saucedemo.com/');
+    await login.goto('/');
     await login.logoAssert();
 
     const title = await page.title();
@@ -29,12 +30,12 @@ test("Cross Origin Test", async({page})=>{
 
     await login.loginSuccess();
 
-    await login.assertDashboardPage("https://www.saucedemo.com/inventory.html");
+    await login.assertDashboardPage("/inventory.html");
 
     await login.clickHamburger();
     await login.clickAboutUs();
     await page.waitForTimeout(2000);
-    await login.assertDashboardPage("https://saucelabs.com/");
+    await login.assertDashboardPage(env.aboutUrl);
     await login.buildAppText();
     await page.waitForTimeout(5000);
 })

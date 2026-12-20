@@ -9,7 +9,7 @@ import productData from '../data/productDetails.json';
 test.beforeEach("Login", async({page})=>{
     const login = new LoginPage(page);
 
-    await login.goto('https://www.saucedemo.com/');
+    await login.goto('/');
     await login.logoAssert();
 
     const title = await page.title();
@@ -17,7 +17,7 @@ test.beforeEach("Login", async({page})=>{
 
     await login.loginSuccess();
 
-    await login.assertDashboardPage("https://www.saucedemo.com/inventory.html");
+    await login.assertDashboardPage("/inventory.html");
 
 });
 

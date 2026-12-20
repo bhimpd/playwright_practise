@@ -1,4 +1,5 @@
 import { Page, Locator,expect } from '@playwright/test';
+import { env } from '../utils/env';
 
 export class LoginPage {
   readonly page: Page;
@@ -24,7 +25,7 @@ export class LoginPage {
 
   }
 
-  async goto(url:string) {
+  async goto(url:string = '/') {
     await this.page.goto(url);
   }
   
@@ -46,8 +47,8 @@ export class LoginPage {
   }
 
   async loginSuccess() {
-    await this.fillUsername("standard_user");
-    await this.fillPassword("secret_sauce");
+    await this.fillUsername(env.username);
+    await this.fillPassword(env.password);
     await this.clickLogin();
   }
 
@@ -57,8 +58,8 @@ export class LoginPage {
 
 
 async loginFailure() {
-    await this.fillUsername("standard_user");
-    await this.fillPassword("secret_sauces");
+    await this.fillUsername(env.username);
+    await this.fillPassword(env.invalidPassword);
     await this.clickLogin();
   }
 
