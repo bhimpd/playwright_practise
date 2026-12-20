@@ -15,7 +15,6 @@ test("Test login functionality failure", async({page})=>{
 
     await login.assertloginError();
 
-    await page.waitForTimeout(5000);
 });
 
 
@@ -34,8 +33,6 @@ test("Cross Origin Test", async({page})=>{
 
     await login.clickHamburger();
     await login.clickAboutUs();
-    await page.waitForTimeout(2000);
     await login.assertDashboardPage(env.aboutUrl);
     await login.buildAppText();
-    await page.waitForTimeout(5000);
 })

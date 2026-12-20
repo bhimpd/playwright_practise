@@ -81,13 +81,11 @@ export class AddToCartPage {
     }
 
     async assertAddToCartLabel(expected){
-        const cartLabel = await this.addToCartSelector.textContent();
-        expect(cartLabel?.trim()).toEqual(expected)
+        await expect(this.addToCartSelector).toHaveText(expected);
     }
 
     async assertRemoveCartLabel(expected){
-        const cartLabel = await this.removeCartSelector.textContent();
-        expect(cartLabel?.trim()).toEqual(expected)
+        await expect(this.removeCartSelector).toHaveText(expected);
     }
 
     async clickAddToCart(){
@@ -95,8 +93,7 @@ export class AddToCartPage {
     }
 
     async assertCartNumber(expected){
-        const cartLabel = await this.cartNumberSelector.textContent();
-        expect(cartLabel?.trim()).toEqual(expected)
+        await expect(this.cartNumberSelector).toHaveText(expected);
     }
 
     async clickAddToCartIcon(){
@@ -105,48 +102,39 @@ export class AddToCartPage {
 
 
     async assertCartTitleLabel(expected){
-        const cartLabel = await this.cartTitleSelector.textContent();
-        expect(cartLabel?.trim()).toEqual(expected)
+        await expect(this.cartTitleSelector).toHaveText(expected);
     }
 
 
     async assertCartQtyLabel(expected){
-        const cartLabel = await this.cartQtySelector.textContent();
-        expect(cartLabel?.trim()).toEqual(expected)
+        await expect(this.cartQtySelector).toHaveText(expected);
     }
 
 
     async assertCartDescLabel(expected){
-        const cartLabel = await this.cartDescSelector.textContent();
-        expect(cartLabel?.trim()).toEqual(expected)
+        await expect(this.cartDescSelector).toHaveText(expected);
     }
 
     async assertContinueShoppingLabel(expected){
-        const cartLabel = await this.continueShoppingSelector.textContent();
-        expect(cartLabel?.trim()).toEqual(expected)
+        await expect(this.continueShoppingSelector).toHaveText(expected);
     }
 
     async assertCartQuantityLabel(expected){
-        const cartLabel = await this.cartQty.textContent();
-        expect(cartLabel?.trim()).toEqual(expected)
+        await expect(this.cartQty).toHaveText(expected);
     }
 
     async assertCheckoutLabel(expected){
-        const cartLabel = await this.checkoutSelector.textContent();
-        expect(cartLabel?.trim()).toEqual(expected)
+        await expect(this.checkoutSelector).toHaveText(expected);
     }
 
     async assertProductTitleLabel(expected){
-        const cartLabel = await this.productTitleSelector.textContent();
-        expect(cartLabel?.trim()).toEqual(expected)
+        await expect(this.productTitleSelector).toHaveText(expected);
     }
     async assertProductDescLabel(expected){
-        const cartLabel = await this.productDescSelector.textContent();
-        expect(cartLabel?.trim()).toEqual(expected)
+        await expect(this.productDescSelector).toHaveText(expected);
     }
     async assertProductAmtLabel(expected){
-        const cartLabel = await this.productAmtSelector.textContent();
-        expect(cartLabel?.trim()).toEqual(expected)
+        await expect(this.productAmtSelector).toHaveText(expected);
     }
 
     async clickCheckoutButton(){
@@ -154,19 +142,16 @@ export class AddToCartPage {
     }
 
     async assertInformationTitle(expected){
-        const cartLabel = await this.informationTitleSelectcor.textContent();
-        expect(cartLabel?.trim()).toEqual(expected)
+        await expect(this.informationTitleSelectcor).toHaveText(expected);
     }
 
 
     async assertCancelLabel(expected){
-        const cartLabel = await this.cancelSelector.textContent();
-        expect(cartLabel?.trim()).toEqual(expected)
+        await expect(this.cancelSelector).toHaveText(expected);
     }
     
     async assertContinueLabel(expected){
-        const value = await this.continueSelector.getAttribute('value');
-        expect(value?.trim()).toEqual(expected);
+        await expect(this.continueSelector).toHaveAttribute('value', expected);
     }
 
     async enterFirstName(firstname: string){
@@ -193,38 +178,31 @@ export class AddToCartPage {
 
 
     async assertPaymentInformation(expected){
-        const value = await this.paymentSelector.textContent();
-        expect(value?.trim()).toEqual(expected);
+        await expect(this.paymentSelector).toHaveText(expected);
     }
 
     async assertShippingInformation(expected){
-        const value = await this.shippingSelector.textContent();
-        expect(value?.trim()).toEqual(expected);
+        await expect(this.shippingSelector).toHaveText(expected);
     }
 
     async assertTotal(expected){
-        const value = await this.totalSelector.textContent();
-        expect(value?.trim()).toEqual(expected);
+        await expect(this.totalSelector).toHaveText(expected);
     }
 
     async assertSubTotal(expected){
-        const value = await this.subtotalSelector.textContent();
-        expect(value?.trim()).toEqual(expected);
+        await expect(this.subtotalSelector).toHaveText(expected);
     }
 
     async assertTax(expected){
-        const value = await this.taxSelector.textContent();
-        expect(value?.trim()).toEqual(expected);
+        await expect(this.taxSelector).toHaveText(expected);
     }
 
     async assertGrandTotal(expected){
-        const value = await this.grandtotalSelector.textContent();
-        expect(value?.trim()).toEqual(expected);
+        await expect(this.grandtotalSelector).toHaveText(expected);
     }
 
     async assertFinish(expected){
-        const value = await this.finishSelecctor.textContent();
-        expect(value?.trim()).toEqual(expected);
+        await expect(this.finishSelecctor).toHaveText(expected);
     }
 
     async clickFinish(){
@@ -233,18 +211,15 @@ export class AddToCartPage {
 
 
     async assertComplete(expected){
-        const value = await this.completeSelector.textContent();
-        expect(value?.trim()).toEqual(expected);
+        await expect(this.completeSelector).toHaveText(expected);
     }
 
     async assertCompleteText(expected){
-        const value = await this.completeTextSelector.textContent();
-        expect(value?.trim()).toEqual(expected);
+        await expect(this.completeTextSelector).toHaveText(expected);
     }
 
     async assertBackText(expected){
-        const value = await this.backSelector.textContent();
-        expect(value?.trim()).toEqual(expected);
+        await expect(this.backSelector).toHaveText(expected);
     }
 
     async clickBackHome(){

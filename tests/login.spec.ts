@@ -31,7 +31,6 @@ test.describe("SauceDemo - logged in user", () => {
 
         test("Test Login funtionality Successfully", async ({page}) =>{
             await expect(page).toHaveURL("/inventory.html");
-            await page.waitForTimeout(5000);
         });
 
     });
@@ -44,21 +43,18 @@ test.describe("SauceDemo - logged in user", () => {
 
             await homePage.clickHamburgerButton();
             await homePage.assertSideMenusItems();
-            await page.waitForTimeout(5000);
         });
 
         test("Assert the footer", async ({page})=>{
             const homePage = new HomePage(page);
 
             await homePage.footerText();
-            await page.waitForTimeout(5000);
         });
 
         test("Assert the social media text and links", async({page}) =>{
             const homePage = new HomePage(page);
 
             await homePage.assertSocialLinks();
-            await page.waitForTimeout(5000);
         });
 
     });
@@ -96,7 +92,6 @@ test.describe("SauceDemo - logged in user", () => {
                 // Back to listing
                 await productPage.goBack();
             }
-            await page.waitForTimeout(5000);
         });
 
     });
@@ -137,7 +132,6 @@ test.describe("SauceDemo - logged in user", () => {
             await addtocart.assertInformationTitle("Checkout: Your Information");
             await addtocart.assertCancelLabel("Cancel");
             await addtocart.assertContinueLabel("Continue");
-            await page.waitForTimeout(2000);
 
             await addtocart.enterUserDetails();
             await addtocart.clickContinue();
@@ -165,7 +159,6 @@ test.describe("SauceDemo - logged in user", () => {
 
             await login.assertDashboardPage("/inventory.html");
 
-            await page.waitForTimeout(5000);
         });
 
     });

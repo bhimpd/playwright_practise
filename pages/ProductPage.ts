@@ -1,5 +1,12 @@
 import { expect, Locator, Page } from '@playwright/test';
 
+// Image URLs contain a build hash that changes on every deploy
+// (e.g. /assets/sauce-backpack-1200x1500-CjRW-Djj.jpg), so match only the stable file name.
+function imageSrcPattern(imageName: string): RegExp {
+  const escaped = imageName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`/${escaped}[^/]*\\.jpg$`);
+}
+
 export class ProductPage {
   readonly page: Page;
 
@@ -28,7 +35,7 @@ export class ProductPage {
 
   async assertImage(index: number, expectedSrc: string) {
     const img = this.getProductCards().nth(index).locator('img');
-    await expect(img).toHaveAttribute('src', expectedSrc);
+    await expect(img).toHaveAttribute('src', imageSrcPattern(expectedSrc));
   }
 
   async clickProduct(index: number) {
@@ -52,7 +59,7 @@ export class ProductPage {
 
   async assertDetailImage(expectedSrc: string) {
     const img = this.page.locator('.inventory_details_img');
-    await expect(img).toHaveAttribute('src', expectedSrc);
+    await expect(img).toHaveAttribute('src', imageSrcPattern(expectedSrc));
   }
 
   async goBack() {

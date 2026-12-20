@@ -35,20 +35,18 @@ export class HomePage{
 
     async footerText(){
         await this.footerSectionSelector.scrollIntoViewIfNeeded();
-        await this.page.waitForTimeout(1000);
-        await expect(this.footerTextSelector).toHaveText("© 2025 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy")
+        await expect(this.footerTextSelector).toHaveText(`© ${new Date().getFullYear()} Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy`)
     }
 
 
 async assertSocialLinks() {
     await this.footerSectionSelector.scrollIntoViewIfNeeded();
-    await this.page.waitForTimeout(1000);
     
     const socialLinks = [
       {
-        testId: 'social-twitter',
-        text: 'Twitter',
-        href: 'https://twitter.com/saucelabs'
+        testId: 'social-x',
+        text: 'X',
+        href: 'https://x.com/saucelabs'
       },
       {
         testId: 'social-facebook',

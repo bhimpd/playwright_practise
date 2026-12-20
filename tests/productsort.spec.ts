@@ -38,7 +38,6 @@ test("Should sort the product in Ascending Order.", async ({ page }) => {
       await productPage.assertImage(i, product.image);
     }
   
-    await page.waitForTimeout(5000);
   });
 
 
@@ -59,7 +58,6 @@ test("Should sort the product in Descending Order.", async ({ page }) => {
       await productPage.assertImage(i, product.image);
     }
   
-    await page.waitForTimeout(5000); 
   });
 
 
@@ -79,7 +77,6 @@ test("Should sort the product in Descending Order.", async ({ page }) => {
       await productPage.assertImage(i, product.image);
     }
   
-    await page.waitForTimeout(5000); 
   });
   
   test("Should sort the product in Descending Price Order.", async ({ page }) => {
@@ -98,6 +95,5 @@ test("Should sort the product in Descending Order.", async ({ page }) => {
       await productPage.assertImage(i, product.image);
     }
   
-    await page.waitForTimeout(5000); 
   });
 

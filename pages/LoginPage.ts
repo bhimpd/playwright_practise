@@ -10,7 +10,6 @@ export class LoginPage {
   readonly loginError:Locator;
   readonly hamburgerMenu:Locator;
   readonly aboutUs:Locator;
-  readonly builAppText:Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -21,7 +20,6 @@ export class LoginPage {
     this.loginError = page.locator(".error-message-container.error");
     this.hamburgerMenu = page.locator("#react-burger-menu-btn");
     this.aboutUs = page.locator("#about_sidebar_link")
-    this.builAppText = page.locator(".MuiBox-root.css-i3pbo")
 
   }
 
@@ -77,7 +75,9 @@ async clickAboutUs(){
 }
 
 async buildAppText() {
-  await expect(this.builAppText).toHaveText("Build apps users love with AI-driven insights")
+  // The marketing headline on saucelabs.com changes often, so check the page title and that a headline is shown.
+  await expect(this.page).toHaveTitle(/Sauce Labs/);
+  await expect(this.page.locator('h1').first()).toBeVisible();
 }
 
 
